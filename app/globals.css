@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #08080a;
+  --bg-elevated: #0f0f12;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.065);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --fg: #f5f5f4;
+  --fg-muted: #a1a1aa;
+  --fg-dim: #71717a;
+  --pill-bg: #f5f5f4;
+  --pill-fg: #09090b;
+  --nav-bg: rgba(12, 12, 15, 0.72);
+  --matrix-color: rgba(228, 228, 231, 0.14);
+  --matrix-bright: rgba(255, 255, 255, 0.42);
+  --marquee-invert-bg: #f5f5f4;
+  --marquee-invert-fg: #09090b;
+  --modal-bg: #0d0d10;
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: #f6f6f3;
+  --bg-elevated: #ffffff;
+  --surface: rgba(12, 12, 15, 0.035);
+  --surface-hover: rgba(12, 12, 15, 0.065);
+  --border: rgba(12, 12, 15, 0.1);
+  --border-strong: rgba(12, 12, 15, 0.24);
+  --fg: #0e0e11;
+  --fg-muted: #52525b;
+  --fg-dim: #71717a;
+  --pill-bg: #0e0e11;
+  --pill-fg: #f6f6f3;
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --matrix-color: rgba(24, 24, 27, 0.12);
+  --matrix-bright: rgba(24, 24, 27, 0.34);
+  --marquee-invert-bg: #0e0e11;
+  --marquee-invert-fg: #f6f6f3;
+  --modal-bg: #fafaf7;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-display {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-dim);
+}
+
+/* Infinite marquees */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-x 38s linear infinite;
+}
+
+.animate-marquee-fast {
+  animation: marquee-x 18s linear infinite;
+}
+
+.animate-marquee-banner {
+  animation: marquee-x 28s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-slow,
+.marquee-pause:hover .animate-marquee-banner {
+  animation-play-state: paused;
+}
+
+/* Perspective helpers for 3D flip & tilt cards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(var(--fg-dim) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.04;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-marquee-fast,
+  .animate-marquee-banner {
+    animation: none !important;
+  }
+}
